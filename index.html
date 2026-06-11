@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BACKSTAGE CINE | Bastidores do Cinema</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Explore os bastidores, fotos exclusivas e segredos de produção dos seus filmes favoritos no Backstage Cine.">
+  <meta name="author" content="Backstage Cine Team">
+  <!-- Folha de estilo externa -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Container Geral da Aplicação -->
+  <div class="app-container">
+
+    <!-- ==========================================================================
+         CABEÇALHO / HEADER GLOBAL
+         ========================================================================== -->
+    <header class="global-header" id="main-header">
+      <!-- Logo interativo que redireciona para o Início -->
+      <a class="logo-container" onclick="switchSection('inicio')">
+        <span class="logo-backstage">Backstage</span>
+        <div class="logo-cine-box">
+          <span class="logo-cine">Cine</span>
+        </div>
+      </a>
+
+      <!-- Botão para Menu Mobile Hamburguer -->
+      <button class="mobile-menu-toggle" id="menu-toggle" aria-label="Abrir Menu">
+        &#9776;
+      </button>
+
+      <!-- Menu de Navegação -->
+      <nav class="main-nav">
+        <ul class="nav-list" id="nav-list">
+          <li><a class="nav-link active" onclick="switchSection('inicio')" id="nav-inicio">Inicio</a></li>
+          <li><a class="nav-link" onclick="switchSection('filmes')" id="nav-filmes">Filmes</a></li>
+          <li><a class="nav-link" onclick="switchSection('bastidores')" id="nav-bastidores">Bastidores</a></li>
+          <li><a class="nav-link" onclick="switchSection('galeria')" id="nav-galeria">Galeria</a></li>
+          <li><a class="nav-link" onclick="switchSection('noticias')" id="nav-noticias">Noticias</a></li>
+          <li><a class="nav-link" onclick="switchSection('sobre')" id="nav-sobre">Sobre</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- ==========================================================================
+         CONTEÚDO PRINCIPAL (SEÇÕES SPA)
+         ========================================================================== -->
+    <main class="main-content">
+
+      <!-- ------------------------------------------------------------------------
+           SEÇÃO 1: INÍCIO (LANDING/HERO SCREEN)
+           ------------------------------------------------------------------------ -->
+      <section id="inicio-section" class="app-section active">
+        <!-- Hero Banner com imagem de fundo do set de filmagem -->
+        <div class="hero-banner" style="background-image: url('assets/background.png');">
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <span class="hero-badge">Exclusivo</span>
+            <h1 class="hero-title">Entre nos <span>Bastidores</span> das Câmeras</h1>
+            <p class="hero-description">
+              Descubra os segredos da produção, entrevistas com diretores, efeitos visuais inéditos e o dia a dia nos sets das maiores produções cinematográficas do mundo.
+            </p>
+            <button class="hero-cta-btn" onclick="switchSection('filmes')">Explorar Filmes</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------------------
+           SEÇÃO 2: FILMES (GRID E PESQUISA)
+           ------------------------------------------------------------------------ -->
+      <section id="filmes-section" class="app-section">
+        <!-- Link de Voltar para a tela inicial -->
+        <a class="back-link" onclick="switchSection('inicio')">
+          <svg style="width:16px; height:16px; fill:currentColor;" viewBox="0 0 24 24">
+            <path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"/>
+          </svg>
+          &lt; Voltar
+        </a>
+
+        <!-- Barra de Pesquisa do Figma (Bordas arredondadas e ícone à esquerda) -->
+        <div class="search-container">
+          <div class="search-bar-wrapper">
+            <input type="text" id="movie-search" class="search-input" placeholder="Pesquisar filme" oninput="filterMovies()">
+            <svg class="search-icon-svg" viewBox="0 0 24 24">
+              <path d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Grid de Filmes (Layout responsivo com hover animations) -->
+        <div class="movies-grid" id="movies-grid">
+          
+          <!-- Filme 1: Avengers Endgame -->
+          <div class="movie-card" data-movie-id="1" data-title="vingadores ultimato" onclick="selectMovie(1)">
+            <img class="movie-card-img" src="assets/avengers.png" alt="Vingadores Ultimato">
+            <div class="movie-card-overlay">
+              <h3 class="movie-card-title">Vingadores Ultimato</h3>
+            </div>
+          </div>
+
+          <!-- Filme 2: A Cinco Passos de Você -->
+          <div class="movie-card" data-movie-id="4" data-title="a cinco passos de voce" onclick="selectMovie(4)">
+            <img class="movie-card-img" src="assets/five-feet-apart.png" alt="A Cinco Passos de Você">
+            <div class="movie-card-overlay">
+              <h3 class="movie-card-title">A Cinco Passos de Você</h3>
+            </div>
+          </div>
+
+          <!-- Filme 3: Moana 2 -->
+          <div class="movie-card" data-movie-id="3" data-title="moana 2" onclick="selectMovie(3)">
+            <img class="movie-card-img" src="assets/moana-2.png" alt="Moana 2">
+            <div class="movie-card-overlay">
+              <h3 class="movie-card-title">Moana 2</h3>
+            </div>
+          </div>
+
+          <!-- Filme 4: Velozes e Furiosos 7 -->
+          <div class="movie-card" data-movie-id="2" data-title="velozes e furiosos 7" onclick="selectMovie(2)">
+            <img class="movie-card-img" src="assets/furious-7.png" alt="Velozes e Furiosos 7">
+            <div class="movie-card-overlay">
+              <h3 class="movie-card-title">Velozes e Furiosos 7</h3>
+            </div>
+          </div>
+
+          <!-- Filme 5: Need for Speed -->
+          <div class="movie-card" data-movie-id="0" data-title="need for speed" onclick="selectMovie(0)">
+            <img class="movie-card-img" src="assets/need-for-speed.png" alt="Need for Speed">
+            <div class="movie-card-overlay">
+              <h3 class="movie-card-title">Need for Speed</h3>
+            </div>
+          </div>
+
+          <!-- Filme 6: Meu Malvado Favorito 4 -->
+          <div class="movie-card" data-movie-id="5" data-title="meu malvado favorito 4" onclick="selectMovie(5)">
+            <img class="movie-card-img" src="assets/despicable-me-4.png" alt="Meu Malvado Favorito 4">
+            <div class="movie-card-overlay">
+              <h3 class="movie-card-title">Meu Malvado Favorito 4</h3>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------------------
+           SEÇÃO 3: BASTIDORES (SLIDESHOW E PÁGINAS DE DETALHES)
+           ------------------------------------------------------------------------ -->
+      <section id="bastidores-section" class="app-section">
+        <!-- Voltar para o Grid de Filmes -->
+        <a class="back-link" onclick="switchSection('filmes')">
+          <svg style="width:16px; height:16px; fill:currentColor;" viewBox="0 0 24 24">
+            <path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"/>
+          </svg>
+          &lt; Voltar
+        </a>
+
+        <!-- Wrapper principal do slideshow -->
+        <div class="bastidores-wrapper">
+          <div class="slides-container">
+
+            <!-- Slide 0: Need for Speed -->
+            <div class="bastidores-slide" id="slide-0">
+              <div class="bastidores-header-box">
+                <h2 class="bastidores-title">Os bastidores de Need for Speed</h2>
+              </div>
+              <div class="bastidores-media-frame">
+                <img class="bastidores-banner-img" src="assets/need-for-speed.png" alt="Need for Speed Bastidores">
+                <div class="bastidores-media-overlay">
+                  <button class="play-indicator-btn" aria-label="Reproduzir vídeo">
+                    <svg class="play-icon-svg" viewBox="0 0 24 24">
+                      <path d="M8,5.14V19.14L19,12.14L8,5.14Z"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="bastidores-info">
+                <h4 class="bastidores-info-title">Efeitos Práticos Reais</h4>
+                <p class="bastidores-info-text">
+                  A equipe de Need for Speed preferiu a realidade à computação gráfica. Supercarros modificados foram acelerados a velocidades extremas nas rodovias americanas, utilizando suportes especiais para câmeras em velocidades acima de 200 km/h para dar a sensação genuína de adrenalina.
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 1: Homem-Aranha: Sem Volta Para Casa -->
+            <div class="bastidores-slide" id="slide-1">
+              <div class="bastidores-header-box">
+                <h2 class="bastidores-title">Os bastidores de Homem-Aranha: sem volta pra casa</h2>
+              </div>
+              <div class="bastidores-media-frame">
+                <img class="bastidores-banner-img" src="assets/spiderman.png" alt="Spider-Man Bastidores">
+                <div class="bastidores-media-overlay">
+                  <button class="play-indicator-btn" aria-label="Reproduzir vídeo">
+                    <svg class="play-icon-svg" viewBox="0 0 24 24">
+                      <path d="M8,5.14V19.14L19,12.14L8,5.14Z"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="bastidores-info">
+                <h4 class="bastidores-info-title">União de Três Gerações</h4>
+                <p class="bastidores-info-text">
+                  Veja a emoção e o sigilo de reunir Tom Holland, Tobey Maguire e Andrew Garfield no mesmo set. Os ensaios secretos de coreografia de luta, os testes de luz para diferenciar as texturas de cada uniforme do teioso e a química contagiante por trás das câmeras.
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 2: Velozes e Furiosos 7 -->
+            <div class="bastidores-slide" id="slide-2">
+              <div class="bastidores-header-box">
+                <h2 class="bastidores-title">Os bastidores de Velozes e furiosos 7</h2>
+              </div>
+              <div class="bastidores-media-frame">
+                <img class="bastidores-banner-img" src="assets/furious-7.png" alt="Furious 7 Bastidores">
+                <div class="bastidores-media-overlay">
+                  <button class="play-indicator-btn" aria-label="Reproduzir vídeo">
+                    <svg class="play-icon-svg" viewBox="0 0 24 24">
+                      <path d="M8,5.14V19.14L19,12.14L8,5.14Z"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="bastidores-info">
+                <h4 class="bastidores-info-title">CGI Inovador e Homenagem</h4>
+                <p class="bastidores-info-text">
+                  Após a perda de Paul Walker, a equipe de produção recorreu a modelos de computação gráfica faciais complexos, além de usar os irmãos de Paul como dublês de corpo, garantindo uma conclusão respeitosa e emocionante para o arco do personagem Brian O'Conner.
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 3: Moana 2 -->
+            <div class="bastidores-slide" id="slide-3">
+              <div class="bastidores-header-box">
+                <h2 class="bastidores-title">Os bastidores de Moana 2</h2>
+              </div>
+              <div class="bastidores-media-frame">
+                <img class="bastidores-banner-img" src="assets/moana-2.png" alt="Moana 2 Bastidores">
+                <div class="bastidores-media-overlay">
+                  <button class="play-indicator-btn" aria-label="Reproduzir vídeo">
+                    <svg class="play-icon-svg" viewBox="0 0 24 24">
+                      <path d="M8,5.14V19.14L19,12.14L8,5.14Z"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="bastidores-info">
+                <h4 class="bastidores-info-title">Animação Tecnológica e Música</h4>
+                <p class="bastidores-info-text">
+                  A equipe de simulação da Disney desenvolveu novos algoritmos para a física da água e espumas marinhas de última geração. O processo de gravação de áudio contou com coros polinésios locais gravados em estúdios nativos para garantir a máxima autenticidade cultural.
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 4: A Cinco Passos de Você -->
+            <div class="bastidores-slide" id="slide-4">
+              <div class="bastidores-header-box">
+                <h2 class="bastidores-title">Os bastidores de A cinco passos de Você</h2>
+              </div>
+              <div class="bastidores-media-frame">
+                <img class="bastidores-banner-img" src="assets/five-feet-apart.png" alt="Five Feet Apart Bastidores">
+                <div class="bastidores-media-overlay">
+                  <button class="play-indicator-btn" aria-label="Reproduzir vídeo">
+                    <svg class="play-icon-svg" viewBox="0 0 24 24">
+                      <path d="M8,5.14V19.14L19,12.14L8,5.14Z"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="bastidores-info">
+                <h4 class="bastidores-info-title">Sensibilidade Médica</h4>
+                <p class="bastidores-info-text">
+                  Para retratar a rotina de pacientes com fibrose cística, a equipe técnica e os atores trabalharam lado a lado com médicos e portadores reais da condição. Cada detalhe, desde o posicionamento das cânulas de oxigênio até as regras estritas de distanciamento de seis passos, foi rigidamente mantido para educar o público.
+                </p>
+              </div>
+            </div>
+
+            <!-- Slide 5: Meu Malvado Favorito 4 -->
+            <div class="bastidores-slide" id="slide-5">
+              <div class="bastidores-header-box">
+                <!-- Ajuste do Bug do Figma (Título correto em vez do título duplicado) -->
+                <h2 class="bastidores-title">Os bastidores de Meu Malvado Favorito 4</h2>
+              </div>
+              <div class="bastidores-media-frame">
+                <img class="bastidores-banner-img" src="assets/despicable-me-4.png" alt="Meu Malvado Favorito 4 Bastidores">
+                <div class="bastidores-media-overlay">
+                  <button class="play-indicator-btn" aria-label="Reproduzir vídeo">
+                    <svg class="play-icon-svg" viewBox="0 0 24 24">
+                      <path d="M8,5.14V19.14L19,12.14L8,5.14Z"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="bastidores-info">
+                <h4 class="bastidores-info-title">Os Mega Minions e Efeitos Cômicos</h4>
+                <p class="bastidores-info-text">
+                  A Illumination introduziu os Mega Minions com poderes de super-heróis em paródia direta às produções modernas de quadrinhos. Descubra os testes de design cômicos, os processos de modelagem 3D exagerados e o processo de gravação de voz único conduzido pelo diretor Pierre Coffin.
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Controles do Slideshow (Setas de Navegação e Indicadores Dot) -->
+          <div class="slideshow-controls">
+            <button class="slide-nav-btn" onclick="navigateSlide(-1)">Anterior</button>
+            
+            <div class="slide-indicators-dots" id="slide-dots">
+              <span class="indicator-dot active" onclick="setSlide(0)"></span>
+              <span class="indicator-dot" onclick="setSlide(1)"></span>
+              <span class="indicator-dot" onclick="setSlide(2)"></span>
+              <span class="indicator-dot" onclick="setSlide(3)"></span>
+              <span class="indicator-dot" onclick="setSlide(4)"></span>
+              <span class="indicator-dot" onclick="setSlide(5)"></span>
+            </div>
+
+            <button class="slide-nav-btn" onclick="navigateSlide(1)">Próximo</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------------------
+           SEÇÕES DE ESPERA (GALERIA, NOTÍCIAS, SOBRE)
+           ------------------------------------------------------------------------ -->
+      <section id="galeria-section" class="app-section">
+        <div class="empty-state-container">
+          <div class="empty-state-icon">📸</div>
+          <h2 class="empty-state-title">Galeria de Fotos</h2>
+          <p class="empty-state-text">Esta seção reunirá imagens de sets exclusivas e stills oficiais de produção. Conteúdo em desenvolvimento.</p>
+        </div>
+      </section>
+
+      <section id="noticias-section" class="app-section">
+        <div class="empty-state-container">
+          <div class="empty-state-icon">📰</div>
+          <h2 class="empty-state-title">Notícias do Cinema</h2>
+          <p class="empty-state-text">Atualizações diárias de escalações de elenco, cronogramas de lançamento e novidades dos estúdios. Em breve!</p>
+        </div>
+      </section>
+
+      <section id="sobre-section" class="app-section">
+        <div class="empty-state-container">
+          <div class="empty-state-icon">🎬</div>
+          <h2 class="empty-state-title">Sobre o Backstage Cine</h2>
+          <p class="empty-state-text">Nossa missão é aproximar os fãs de cinema dos segredos técnicos e da magia que acontece por trás das câmeras.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==========================================================================
+         RODAPÉ GLOBAL / FOOTER
+         ========================================================================== -->
+    <footer class="global-footer">
+      <p>&copy; 2026 <span>Backstage Cine</span>. Todos os direitos reservados. Feito com amor ao Cinema.</p>
+    </footer>
+
+  </div>
+
+  <!-- ==========================================================================
+       LÓGICA JAVASCRIPT (SPA E NAVEGAÇÃO INTERATIVA)
+       ========================================================================== -->
+  <script>
+    // Armazena o slide ativo atual na seção de Bastidores (0 a 5)
+    let currentSlideIndex = 0;
+    const totalSlides = 6;
+
+    // Elementos do DOM mantidos em memória
+    const sections = {
+      inicio: document.getElementById('inicio-section'),
+      filmes: document.getElementById('filmes-section'),
+      bastidores: document.getElementById('bastidores-section'),
+      galeria: document.getElementById('galeria-section'),
+      noticias: document.getElementById('noticias-section'),
+      sobre: document.getElementById('sobre-section')
+    };
+
+    const navLinks = {
+      inicio: document.getElementById('nav-inicio'),
+      filmes: document.getElementById('nav-filmes'),
+      bastidores: document.getElementById('nav-bastidores'),
+      galeria: document.getElementById('nav-galeria'),
+      noticias: document.getElementById('nav-noticias'),
+      sobre: document.getElementById('nav-sobre')
+    };
+
+    // 1. ALTERNA SEÇÃO DO SITE (Navegação SPA)
+    function switchSection(sectionId) {
+      // Oculta todas as seções e remove classe ativa
+      for (const id in sections) {
+        sections[id].classList.remove('active');
+        if (navLinks[id]) {
+          navLinks[id].classList.remove('active');
+        }
+      }
+
+      // Mostra a seção desejada e marca o link correspondente como ativo
+      if (sections[sectionId]) {
+        sections[sectionId].classList.add('active');
+        if (navLinks[sectionId]) {
+          navLinks[sectionId].classList.add('active');
+        }
+        
+        // Rola a página de volta ao topo ao trocar de tela
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Fecha o menu mobile caso esteja aberto
+      const navList = document.getElementById('nav-list');
+      navList.classList.remove('open');
+    }
+
+    // 2. FILTRO DE PESQUISA EM TEMPO REAL (Seção Filmes)
+    function filterMovies() {
+      const searchInput = document.getElementById('movie-search');
+      const query = searchInput.value.toLowerCase().trim();
+      const cards = document.querySelectorAll('.movie-card');
+      let foundAny = false;
+
+      // Percorre os cards verificando se o título contém o termo buscado
+      cards.forEach(card => {
+        const title = card.getAttribute('data-title') || '';
+        if (title.includes(query)) {
+          card.style.display = 'block';
+          foundAny = true;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      // Remove mensagem anterior se existir
+      const existingMsg = document.getElementById('no-results-msg');
+      if (existingMsg) {
+        existingMsg.remove();
+      }
+
+      // Adiciona mensagem caso nenhum filme seja encontrado
+      if (!foundAny) {
+        const grid = document.getElementById('movies-grid');
+        const msg = document.createElement('div');
+        msg.id = 'no-results-msg';
+        msg.className = 'no-results-message';
+        msg.innerHTML = `Nenhum filme encontrado para "${searchInput.value}"`;
+        grid.appendChild(msg);
+      }
+    }
+
+    // 3. SELEÇÃO DE FILME (A partir do Grid para os Bastidores)
+    function selectMovie(movieId) {
+      // Define o slide ativo nos Bastidores para corresponder ao ID do filme
+      setSlide(movieId);
+      // Redireciona a visualização para os Bastidores
+      switchSection('bastidores');
+    }
+
+    // 4. ATUALIZA A VISUALIZAÇÃO DO SLIDESHOW DE BASTIDORES
+    function setSlide(index) {
+      // Garante que o index está nos limites válidos
+      if (index < 0) {
+        currentSlideIndex = totalSlides - 1;
+      } else if (index >= totalSlides) {
+        currentSlideIndex = 0;
+      } else {
+        currentSlideIndex = index;
+      }
+
+      // Esconde todos os slides e remove a classe ativo dos dots
+      for (let i = 0; i < totalSlides; i++) {
+        const slide = document.getElementById(`slide-${i}`);
+        if (slide) {
+          slide.classList.remove('active');
+        }
+      }
+
+      const dots = document.querySelectorAll('.indicator-dot');
+      dots.forEach(dot => dot.classList.remove('active'));
+
+      // Ativa o slide e o dot correspondente
+      const activeSlide = document.getElementById(`slide-${currentSlideIndex}`);
+      if (activeSlide) {
+        activeSlide.classList.add('active');
+      }
+
+      if (dots[currentSlideIndex]) {
+        dots[currentSlideIndex].classList.add('active');
+      }
+    }
+
+    // Navega manualmente pelos botões Anterior / Próximo do Slideshow
+    function navigateSlide(direction) {
+      setSlide(currentSlideIndex + direction);
+    }
+
+    // 5. EVENTOS E INTERAÇÃO
+    document.addEventListener('DOMContentLoaded', () => {
+      // Configura o slide inicial
+      setSlide(0);
+
+      // Menu Hamburguer Mobile
+      const menuToggle = document.getElementById('menu-toggle');
+      const navList = document.getElementById('nav-list');
+      if (menuToggle && navList) {
+        menuToggle.addEventListener('click', () => {
+          navList.classList.toggle('open');
+        });
+      }
+
+      // Adiciona efeito visual de desfoque no header ao rolar a página
+      const header = document.getElementById('main-header');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
